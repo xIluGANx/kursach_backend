@@ -1,0 +1,50 @@
+photographer_auth_service       | INFO:     172.19.0.1:38168 - "POST /api/v1/auth/login HTTP/1.1" 500 Internal Server Error
+2026-02-18 21:03:26 photographer_auth_service       | ERROR:    Exception in ASGI application
+2026-02-18 21:03:26 photographer_auth_service       | Traceback (most recent call last):
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/uvicorn/protocols/http/httptools_impl.py", line 419, in run_asgi
+2026-02-18 21:03:26 photographer_auth_service       |     result = await app(  # type: ignore[func-returns-value]
+2026-02-18 21:03:26 photographer_auth_service       |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/uvicorn/middleware/proxy_headers.py", line 84, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     return await self.app(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/fastapi/applications.py", line 1054, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     await super().__call__(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/applications.py", line 123, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     await self.middleware_stack(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 186, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     raise exc
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/errors.py", line 164, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     await self.app(scope, receive, _send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 91, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     await self.simple_response(scope, receive, send, request_headers=headers)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/cors.py", line 146, in simple_response
+2026-02-18 21:03:26 photographer_auth_service       |     await self.app(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 64, in wrapped_app
+2026-02-18 21:03:26 photographer_auth_service       |     raise exc
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+2026-02-18 21:03:26 photographer_auth_service       |     await app(scope, receive, sender)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 762, in __call__
+2026-02-18 21:03:26 photographer_auth_service       |     await self.middleware_stack(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 782, in app
+2026-02-18 21:03:26 photographer_auth_service       |     await route.handle(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 297, in handle
+2026-02-18 21:03:26 photographer_auth_service       |     await self.app(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 77, in app
+2026-02-18 21:03:26 photographer_auth_service       |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 64, in wrapped_app
+2026-02-18 21:03:26 photographer_auth_service       |     raise exc
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+2026-02-18 21:03:26 photographer_auth_service       |     await app(scope, receive, sender)
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/starlette/routing.py", line 72, in app
+2026-02-18 21:03:26 photographer_auth_service       |     response = await func(request)
+2026-02-18 21:03:26 photographer_auth_service       |                ^^^^^^^^^^^^^^^^^^^
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 315, in app
+2026-02-18 21:03:26 photographer_auth_service       |     content = await serialize_response(
+2026-02-18 21:03:26 photographer_auth_service       |               ^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-02-18 21:03:26 photographer_auth_service       |   File "/usr/local/lib/python3.11/site-packages/fastapi/routing.py", line 155, in serialize_response
+2026-02-18 21:03:26 photographer_auth_service       |     raise ResponseValidationError(
+2026-02-18 21:03:26 photographer_auth_service       | fastapi.exceptions.ResponseValidationError: 1 validation errors:
+2026-02-18 21:03:26 photographer_auth_service       |   {'type': 'string_type', 'loc': ('response', 'user', 'id'), 'msg': 'Input should be a valid string', 'input': ObjectId('6995fed6e7250829e2df035f'), 'url': 'https://errors.pydantic.dev/2.5/v/string_type'}
+2026-02-18 21:03:26 photographer_auth_service       |

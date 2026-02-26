@@ -1,0 +1,140 @@
+version: '3.8'
+
+services:
+  # MongoDB для Auth Service
+  mongo-auth:
+    image: mongo:7.0
+    container_name: photographer_mongo_auth
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: adminpass123
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_auth_data:/data/db
+    networks:
+      - photographer_network
+
+  # MongoDB для Portfolio Service
+  mongo-portfolio:
+    image: mongo:7.0
+    container_name: photographer_mongo_portfolio
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: adminpass123
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_portfolio_data:/data/db
+    networks:
+      - photographer_network
+
+  # MongoDB для Booking Service
+  mongo-booking:
+    image: mongo:7.0
+    container_name: photographer_mongo_booking
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: adminpass123
+    ports:
+      - "27019:27017"
+    volumes:
+      - mongo_booking_data:/data/db
+    networks:
+      - photographer_network
+
+  # RabbitMQ - брокер сообщений
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: photographer_rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"   # AMQP порт
+      - "15672:15672" # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - photographer_network
+
+  # Auth Service
+  auth-service:
+    build:
+      context: .
+      dockerfile: auth_service/Dockerfile
+    container_name: photographer_auth_service
+    restart: unless-stopped
+    environment:
+      - MONGODB_URI=mongodb://admin:adminpass123@mongo-auth:27017/auth_db?authSource=admin
+      - RABBITMQ_URI=amqp://guest:guest@rabbitmq:5672/
+      - JWT_SECRET_KEY=your-super-secret-jwt-key-change-in-production
+      - JWT_ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=30
+    ports:
+      - "8001:8000"
+    depends_on:
+      - mongo-auth
+      - rabbitmq
+    networks:
+      - photographer_network
+
+  # Portfolio Service
+  portfolio-service:
+    build:
+      context: .
+      dockerfile: portfolio_service/Dockerfile
+    container_name: photographer_portfolio_service
+    restart: unless-stopped
+    environment:
+      - MONGODB_URI=mongodb://admin:adminpass123@mongo-portfolio:27017/portfolio_db?authSource=admin
+      - RABBITMQ_URI=amqp://guest:guest@rabbitmq:5672/
+      - FILE_STORAGE_PATH=/app/uploads
+      - AUTH_SERVICE_URL=http://auth-service:8000
+    ports:
+      - "8002:8000"
+    depends_on:
+      - mongo-portfolio
+      - rabbitmq
+      - auth-service
+    networks:
+      - photographer_network
+    volumes:
+      - portfolio_uploads:/app/uploads
+
+  # Booking Service
+  booking-service:
+    build:
+      context: .
+      dockerfile: booking_service/Dockerfile
+    container_name: photographer_booking_service
+    restart: unless-stopped
+    environment:
+      - MONGODB_URI=mongodb://admin:adminpass123@mongo-booking:27017/booking_db?authSource=admin
+      - RABBITMQ_URI=amqp://guest:guest@rabbitmq:5672/
+      - AUTH_SERVICE_URL=http://auth-service:8000
+      - PORTFOLIO_SERVICE_URL=http://portfolio-service:8000
+    ports:
+      - "8003:8000"
+    depends_on:
+      - mongo-booking
+      - rabbitmq
+      - auth-service
+      - portfolio-service
+    networks:
+      - photographer_network
+
+networks:
+  photographer_network:
+    driver: bridge
+
+volumes:
+  mongo_auth_data:
+  mongo_portfolio_data:
+  mongo_booking_data:
+  rabbitmq_data:
+  portfolio_uploads:
